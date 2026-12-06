@@ -1,0 +1,18 @@
+erDiagram
+    Dim_Company ||--o{ Fact_Financials : ticker
+    Dim_Year ||--o{ Fact_Financials : Reporting_Year
+    Dim_Company {
+        string ticker PK
+        string Company_Name
+    }
+    Dim_Year {
+        int Reporting_Year PK
+    }
+    Fact_Financials {
+        string ticker FK
+        int Reporting_Year FK
+        date Start_Date
+        date End_Date
+        decimal Revenue
+        decimal Net_Income
+    }

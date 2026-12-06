@@ -1,0 +1,15 @@
+# Power BI local working files
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+*.abf
+*.pbit.tmp
+# Environment and IDE files
+.env
+.vscode/
+*.user
+*.log
+# Local OS files
+.DS_Store
+Thumbs.db
+# Private working exports
+private/

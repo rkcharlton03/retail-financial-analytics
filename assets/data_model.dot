@@ -1,0 +1,14 @@
+digraph model {
+    graph [bgcolor="#0F172A", pad="0.35", rankdir=LR, nodesep="0.5", ranksep="0.8", fontname="DejaVu Sans", label="Power BI semantic model | Company-year grain", labelloc=t, fontsize=16, fontcolor="#F8FAFC"];
+    node [shape=box, style="rounded,filled", color="#475569", fillcolor="#1E293B", fontcolor="#F8FAFC", fontname="DejaVu Sans", margin="0.20,0.14", fontsize=11];
+    edge [color="#94A3B8", fontcolor="#CBD5E1", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7];
+    Company [label="Dim_Company\l3 rows\l────────────\lticker (key)\lCompany_Name\l"];
+    Year [label="Dim_Year\l5 rows\l────────────\lReporting_Year (key)\l"];
+    Fact [label="Fact_Financials\l15 rows · 25 columns\l────────────\lticker (foreign key)\lReporting_Year (foreign key)\lStart_Date / End_Date\l21 financial fields\l", color="#60A5FA"];
+    Measures [label="_Financial_Measures\l30 DAX measures\lDisconnected table\l", color="#2DD4BF"];
+    {rank=same; Company; Year}
+    {rank=same; Fact; Measures}
+    Company -> Fact [label="1 : *  |  ticker"];
+    Year -> Fact [label="1 : *  |  year"];
+    Fact -> Measures [style=invis, constraint=false];
+}

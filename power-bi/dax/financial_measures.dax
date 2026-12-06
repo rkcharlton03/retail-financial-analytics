@@ -1,0 +1,71 @@
+// Separate measure definitions; create one at a time in _Financial_Measures.
+
+Total Revenue = SUM(Fact_Financials[Revenue])
+
+Total COGS = SUM(Fact_Financials[COGS])
+
+Gross Profit = [Total Revenue] - [Total COGS]
+
+Operating Income = SUM(Fact_Financials[Operating_Income])
+
+Net Income = SUM(Fact_Financials[Net_Income])
+
+Gross Margin = DIVIDE([Gross Profit], [Total Revenue])
+
+Operating Margin = DIVIDE([Operating Income], [Total Revenue])
+
+Net Profit Margin = DIVIDE([Net Income], [Total Revenue])
+
+Prior Year Revenue = VAR CurrentYear = SELECTEDVALUE(Dim_Year[Reporting_Year])
+RETURN
+    IF(NOT ISBLANK(CurrentYear),
+        CALCULATE([Total Revenue], REMOVEFILTERS(Dim_Year),
+            Dim_Year[Reporting_Year] = CurrentYear - 1))
+
+Revenue YoY Growth = DIVIDE([Total Revenue] - [Prior Year Revenue], [Prior Year Revenue])
+
+Prior Year Net Income = VAR CurrentYear = SELECTEDVALUE(Dim_Year[Reporting_Year])
+RETURN
+    IF(NOT ISBLANK(CurrentYear),
+        CALCULATE([Net Income], REMOVEFILTERS(Dim_Year),
+            Dim_Year[Reporting_Year] = CurrentYear - 1))
+
+Net Income YoY Growth = DIVIDE([Net Income] - [Prior Year Net Income], [Prior Year Net Income])
+
+Total Assets = IF(HASONEVALUE(Dim_Year[Reporting_Year]), SUM(Fact_Financials[Total_Assets]))
+
+Total Liabilities = IF(HASONEVALUE(Dim_Year[Reporting_Year]), SUM(Fact_Financials[Total_Liabilities]))
+
+Current Ratio = IF(HASONEVALUE(Dim_Year[Reporting_Year]), DIVIDE(SUM(Fact_Financials[Current_Assets]), SUM(Fact_Financials[Current_Liabilities])))
+
+Quick Ratio = IF(HASONEVALUE(Dim_Year[Reporting_Year]), DIVIDE(SUM(Fact_Financials[Current_Assets]) - SUM(Fact_Financials[Inventory]), SUM(Fact_Financials[Current_Liabilities])))
+
+Working Capital = IF(HASONEVALUE(Dim_Year[Reporting_Year]), SUM(Fact_Financials[Current_Assets]) - SUM(Fact_Financials[Current_Liabilities]))
+
+Liabilities to Assets = DIVIDE([Total Liabilities], [Total Assets])
+
+ROA = IF(HASONEVALUE(Dim_Year[Reporting_Year]), DIVIDE([Net Income], (SUM(Fact_Financials[Beginning_Assets]) + SUM(Fact_Financials[Total_Assets])) / 2))
+
+ROE = IF(HASONEVALUE(Dim_Year[Reporting_Year]), DIVIDE([Net Income], (SUM(Fact_Financials[Beginning_Equity]) + SUM(Fact_Financials[Parent_Equity])) / 2))
+
+Asset Turnover = IF(HASONEVALUE(Dim_Year[Reporting_Year]), DIVIDE([Total Revenue], (SUM(Fact_Financials[Beginning_Assets]) + SUM(Fact_Financials[Total_Assets])) / 2))
+
+Inventory Turnover = IF(HASONEVALUE(Dim_Year[Reporting_Year]), DIVIDE([Total COGS], (SUM(Fact_Financials[Beginning_Inventory]) + SUM(Fact_Financials[Inventory])) / 2))
+
+Days Inventory Outstanding = DIVIDE(365, [Inventory Turnover])
+
+Operating Cash Flow = SUM(Fact_Financials[Operating_Cash_Flow])
+
+Capital Expenditures = SUM(Fact_Financials[Capital_Expenditures])
+
+Free Cash Flow = [Operating Cash Flow] - [Capital Expenditures]
+
+Free Cash Flow Margin = DIVIDE([Free Cash Flow], [Total Revenue])
+
+Diluted EPS = IF(HASONEVALUE(Dim_Year[Reporting_Year]) && HASONEVALUE(Dim_Company[ticker]), SELECTEDVALUE(Fact_Financials[Diluted_EPS]))
+
+Dividend Payout Ratio = DIVIDE(SUM(Fact_Financials[Common_Dividends_Paid]), [Net Income])
+
+Indexed Revenue =
+VAR BaseRevenue = CALCULATE([Total Revenue], REMOVEFILTERS(Dim_Year), Dim_Year[Reporting_Year] = 2022)
+RETURN IF(HASONEVALUE(Dim_Year[Reporting_Year]), DIVIDE([Total Revenue], BaseRevenue) * 100)

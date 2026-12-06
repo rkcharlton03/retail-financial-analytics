@@ -1,0 +1,27 @@
+Check,Observed,Expected,Status
+Raw observation count,75665,75665,PASS
+WMT source observations,25332,25332,PASS
+TGT source observations,25506,25506,PASS
+COST source observations,24827,24827,PASS
+Staging observation count,75665,75665,PASS
+Raw/staging key-value-filing multiset differences,0,0,PASS
+Distinct metric tags,941,941,PASS
+Repeated observation groups,24450,24450,PASS
+Deduplicated observation count,36422,36422,PASS
+Same-date conflicting numeric groups,0,0,PASS
+Cleaned observations with filing before end or start after end,10,10,PASS
+Annual rows,15,15,PASS
+Annual columns,24,24,PASS
+Missing annual cells,0,0,PASS
+Company-year coverage differences,0,0,PASS
+Annual duplicate company-year rows,0,0,PASS
+Annual periods vs net-income anchors,0,0,PASS
+Annual financial field comparisons passed,315,315,PASS
+Annual source component retrievals,330,330,PASS
+Annual source components with equal 10-K fact,330,330,PASS
+Period continuity discrepancies,0,0,PASS
+Opening balance discrepancies,0,0,PASS
+Actual DAX key count,15,15,PASS
+Actual DAX duplicate keys,0,0,PASS
+Actual DAX key differences,0,0,PASS
+Recorded DAX mismatches,0,0,PASS

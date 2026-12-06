@@ -1,0 +1,12 @@
+Validation_Check,Actual_Result,Expected_Result,Validation_Status
+Total row count,15,15,PASS
+Total column count,24,24,PASS
+Missing company-year combinations,0,0,PASS
+Unexpected company-year combinations,0,0,PASS
+Duplicate company-year combinations,0,0,PASS
+Rows containing NULL values,0,0,PASS
+Invalid annual period lengths,0,0,PASS
+Fiscal period continuity errors,0,0,PASS
+Beginning balance discrepancies,0,0,PASS
+Balance sheet inconsistencies,0,0,PASS
+Unexpected CapEx or dividend signs,0,0,PASS
