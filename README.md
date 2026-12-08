@@ -2,9 +2,9 @@
 
 **Walmart · Target · Costco | 2022–2026**
 
-How do three of the largest U.S. retailers compare on growth, profitability and financial efficiency? This project uses SEC financial disclosures to answer that question. It brings the companies' reported financials into a consistent dataset and presents the results in Power BI.
+A SQL + Power BI analytics project comparing three major U.S. retailers on growth, profitability, and financial efficiency. This portfolio project demonstrates the ability to extract, clean, and validate real-world financial data; write non-trivial SQL; and visualize the results in an interactive Power BI dashboard. 
 
-The main challenge was making the numbers comparable across different reporting calendars and accounting classifications, rather than simply building charts.
+The dataset covers **Walmart, Target, and Costco.** Since these retailors are in the same sector, the financial metrics used in this project are meaningful when compared side by side. These retailers were chosen to discover the results of their different models within the same industry.  
 
 **Tools:** SQL Server, T-SQL, Power Query (M), Power BI, DAX and SEC EDGAR.
 
