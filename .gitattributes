@@ -1,2 +1,11 @@
-# Auto detect text files and perform LF normalization
+# Normalize text files
 * text=auto
+
+# Classify analytical scripts
+*.sql linguist-language=TSQL
+*.dax linguist-language=DAX
+
+# Exclude Power Query scripts and diagrams from language statistics
+*.m -linguist-detectable
+*.mermaid -linguist-detectable
+*.mmd -linguist-detectable
